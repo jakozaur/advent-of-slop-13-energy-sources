@@ -202,6 +202,16 @@ p {
   line-height: 1.65;
   color: #b5c5d6;
 }
+.level0 h1 {
+  font-size: clamp(27px, 3.13vw, 55px);
+  margin-bottom: 10px;
+}
+@media (max-width: 900px) {
+  .level0 h1 {
+    font-size: clamp(27px, 7.7vw, 42px);
+    margin-bottom: 5px;
+  }
+}
 .total {
   display: flex;
   align-items: baseline;
@@ -215,16 +225,6 @@ p {
   color: var(--muted);
   font-weight: 590;
   letter-spacing: 0;
-}
-.total button {
-  color: var(--muted);
-  align-self: center;
-  transform: translateY(0.1em);
-  padding: 4px;
-}
-.total svg {
-  width: 16px;
-  height: 16px;
 }
 .bar {
   margin: 17px 0 12px;
@@ -347,19 +347,9 @@ figure {
   aspect-ratio: 1.5;
   filter: drop-shadow(0 26px 26px #0006);
 }
-.illustration img {
+.illustration > img {
   width: 100%;
   display: block;
-  clip-path: polygon(
-    1% 18.4%,
-    51.5% 1.1%,
-    78.8% 14.2%,
-    89.7% 10.1%,
-    98.8% 16.9%,
-    99% 69.5%,
-    41.6% 100%,
-    1% 64.5%
-  );
 }
 .pin {
   position: absolute;
@@ -1090,5 +1080,521 @@ li:not(:last-child):before {
 @media (max-width: 420px) {
   .total small {
     font-size: 11px;
+  }
+}
+.level2 .intro p b {
+  color: var(--gold);
+  font-size: 1.13em;
+}
+.level2 .intro h1 {
+  margin: 8px 0;
+}
+.level2 .intro p {
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.45;
+}
+.fuels {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.fuels button {
+  flex: 1;
+  background: #ffffff06;
+  border: 1px solid var(--rule);
+  padding: 11px 5px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 760;
+  border-radius: 12px;
+}
+.fuels svg {
+  color: var(--c);
+}
+.fuels button[aria-pressed='true'] {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.fuels small {
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+.suppliers {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 10px;
+}
+.level2 .row {
+  padding: 12px 0;
+}
+.level2 .breakdown {
+  font-size: 13px;
+  width: 100%;
+  justify-content: start;
+  color: var(--muted);
+}
+.level2 .actions {
+  margin-top: 5px;
+}
+.cost-card {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  background: #10273d;
+  border: 1px solid #2c435a;
+  padding: 14px 17px;
+  border-radius: 14px;
+  gap: 8px;
+  font-size: 14px;
+}
+.cost-card strong {
+  justify-content: space-between;
+  margin: 0;
+}
+.cost-card > span {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+.cost-card > span > span {
+  color: var(--muted);
+  font-size: 12px;
+  flex: 1;
+}
+.cost-card > span > span + span {
+  border-left: 1px solid var(--rule);
+  padding-left: 17px;
+}
+.cost-card b {
+  display: block;
+  color: white;
+  font-size: clamp(18px, 1.6vw, 27px);
+  letter-spacing: -0.03em;
+}
+.cost-card > span > span + span b {
+  color: var(--gold);
+}
+.cost-card small {
+  text-align: left;
+  margin: 0;
+  font-size: 12px;
+}
+.map.gas .sa,
+.map.petrol .us {
+  fill: #1e405e;
+}
+.level2 .pin span b {
+  display: block;
+  color: var(--c);
+}
+.level2 .pin1 {
+  transform: translate(-135%, -140%);
+}
+.level2 .pin1 span {
+  right: 10%;
+}
+.level2 .pin2 span {
+  right: -50%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 7px 0;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  color: #bfd0e1;
+}
+thead th:not(:first-child) {
+  text-align: right;
+}
+.level0 .average {
+  font-size: clamp(13px, 1.08vw, 17px);
+  line-height: 1.5;
+  margin: 10px 0 2px;
+  color: #d4e0ed;
+}
+.average b {
+  color: var(--gold);
+  white-space: nowrap;
+}
+.level0 .bar {
+  margin: 13px 0 5px;
+}
+@media (min-width: 901px) {
+  .level0 .row {
+    padding: clamp(9px, 1.45vh, 20px) 0;
+  }
+  .level0 .actions {
+    margin-top: clamp(10px, 2.4vh, 30px);
+  }
+  .level2 .list {
+    margin-top: 14px;
+  }
+  .level2 .row i {
+    width: 36px;
+  }
+  .level2 .intro {
+    margin-bottom: 0;
+  }
+  .level2 .map {
+    margin-bottom: 12px;
+  }
+}
+@media (min-width: 901px) and (max-height: 750px) {
+  .level2 .row {
+    padding: 6px 0;
+  }
+  .level2 .intro h1 {
+    font-size: 34px;
+    margin: 5px 0;
+  }
+  .level2 .breakdown {
+    min-height: 31px;
+  }
+  .level2 .fuels {
+    margin-top: 9px;
+  }
+  .level2 .fuels button {
+    padding: 7px;
+  }
+  .cost-card {
+    gap: 4px;
+    padding: 8px 12px;
+  }
+  .level2 .actions {
+    gap: 8px;
+  }
+  .level2 .primary {
+    min-height: 40px;
+  }
+  .level2 .list {
+    margin-top: 7px;
+  }
+  .level2 .intro p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 520px) {
+  .level2 .pin1 span {
+    right: -4px;
+  }
+  .level2 .pin2 span {
+    right: -25%;
+  }
+  .level2 .pin0 span {
+    left: -37px;
+  }
+  .level2 .pin1 {
+    transform: translate(-120%, -110%);
+  }
+  .level2 .pin1 span {
+    bottom: calc(100% + 6px) !important;
+  }
+  .level2 .pin0 span {
+    bottom: calc(100% + 7px) !important;
+  }
+  .fuels button {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .fuels small {
+    font-size: 11px;
+  }
+  .level2 .row {
+    padding: 10px 0;
+  }
+}
+.overhead {
+  font-size: clamp(12px, 1vw, 15px);
+  color: var(--muted);
+  gap: 7px;
+  min-height: 26px;
+}
+.overhead svg {
+  width: 15px;
+  height: 15px;
+}
+.overhead:hover {
+  color: white;
+}
+@media (min-width: 901px) and (max-height: 730px) {
+  .level0 .row {
+    padding: 8px 0;
+  }
+  .level0 .intro h1 {
+    font-size: 3.05vw;
+    margin: 8px 0;
+  }
+  .level0 .actions {
+    margin-top: 13px;
+  }
+  .level0 .bar {
+    margin: 8px 0 4px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 730px) {
+  #scene.level2 {
+    padding: 10px 0;
+  }
+  .level2 .map {
+    margin-bottom: 0;
+  }
+}
+
+/* Each fuel occupies the same space, including on narrow screens. */
+.supplies {
+  display: grid;
+}
+.supplies > [data-layer] {
+  grid-area: 1/1;
+}
+.map > [data-layer] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.map > [data-layer]:not([inert]) .pin {
+  pointer-events: auto;
+}
+[data-layer] {
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+[data-layer][inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+.supplies > [data-layer] {
+  transition:
+    opacity 180ms ease 130ms,
+    translate 310ms ease;
+  translate: 0;
+}
+.supplies > [data-layer][inert] {
+  transition-delay: 0ms;
+  translate: 0 4px;
+}
+.level2 .land :is(.sa, .us) {
+  transition: fill 320ms ease;
+}
+.fuels button {
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease;
+}
+.level1 .pin1 span {
+  bottom: calc(100% + 10px);
+  top: auto;
+}
+.level1 .map .pin5 span {
+  top: auto;
+  bottom: calc(100% + 10px);
+  white-space: normal;
+  width: max-content;
+  max-width: 10em;
+  line-height: 1.25;
+}
+@media (min-width: 901px) {
+  .level1 .row {
+    padding: clamp(6px, 1vh, 13px) 0;
+  }
+  .level1 .label {
+    font-size: clamp(14px, 1.14vw, 20px);
+  }
+}
+@media (min-width: 901px) and (max-height: 730px) {
+  .level1 .row {
+    padding: 4px 0;
+  }
+  .level1 .row i {
+    width: 33px;
+  }
+  .level1 .bar {
+    margin: 10px 0 5px;
+  }
+  .level1 h1 {
+    font-size: 34px;
+  }
+  .level1 .primary {
+    min-height: 44px;
+  }
+  .level1 .actions {
+    margin-top: 11px;
+  }
+}
+@media (max-width: 900px) {
+  .level1 .map .pin1 span {
+    top: auto;
+  }
+  .level1 .map .pin5 span {
+    max-width: 7.7em;
+  }
+}
+@media (max-width: 520px) {
+  .level1 .pin4 span {
+    right: -12px;
+  }
+  .level1 .pin5 span {
+    right: -15px;
+  }
+  .level1 .pin3 span {
+    right: auto;
+  }
+  .level1 .pin1 span {
+    right: -10px;
+  }
+  .level1 .map .pin1 span {
+    bottom: calc(100% + 6px);
+  }
+  .level1 .label {
+    font-size: 14px;
+  }
+}
+
+/* A little sky above the roof, with the plane and its marker as one target. */
+.level0 figure {
+  padding-top: min(10%, 10vh);
+}
+.illustration {
+  max-width: 88vh;
+}
+.illustration .pin3 {
+  transform: translate(-50%, -50%);
+}
+.illustration .pin3:before {
+  left: 100%;
+  top: 50%;
+  height: 2px;
+  width: 90%;
+}
+.illustration .pin3:after {
+  left: 185%;
+  top: calc(50% - 3px);
+}
+.illustration .pin3 span {
+  bottom: auto;
+  right: calc(100% + 13px);
+}
+.jet {
+  position: absolute;
+  width: 350%;
+  max-width: none;
+  left: 174%;
+  top: 50%;
+  transform: translateY(-56%);
+  animation: glide 6s ease-in-out infinite alternate;
+}
+@keyframes glide {
+  to {
+    translate: 4% -4%;
+  }
+}
+.map.aviation .land :is(.sa, .no, .us) {
+  fill: #1e405e;
+}
+.level2 .land .no {
+  transition: fill 320ms ease;
+}
+.level2 .airport1 span {
+  left: -35%;
+}
+.level2 .airport0 span {
+  width: 10em;
+  white-space: normal;
+  text-wrap: balance;
+}
+.level2 .airport0 {
+  transform: translate(-50%, -25%);
+}
+.level2 .fuels {
+  gap: 6px;
+}
+.level2 .fuels button {
+  font-size: 13px;
+  gap: 4px;
+  padding-inline: 3px;
+  text-align: center;
+  position: relative;
+}
+.level2 .fuels button {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-content: center;
+  gap: 2px 5px;
+}
+.fuels svg {
+  width: 15px;
+  height: 15px;
+}
+.fuels button span {
+  display: contents;
+}
+.level2 .fuels small {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.fuels small {
+  font-size: 11px;
+  text-indent: 0;
+}
+@media (min-width: 901px) and (max-height: 750px) {
+  #scene.level0 {
+    padding: 10px 0;
+  }
+  .level0 .row {
+    padding: 5px 0;
+  }
+  .level0 .row i {
+    width: 34px;
+  }
+  .level0 .primary {
+    min-height: 42px;
+  }
+  .level0 .actions {
+    margin-top: 10px;
+  }
+  .level0 .average {
+    margin-top: 5px;
+  }
+  .level0 .total {
+    margin: 0;
+  }
+  .level0 figure {
+    margin-bottom: 36px;
+  }
+}
+@media (max-width: 900px) {
+  .level0 figure {
+    padding-top: max(45px, 11%);
+  }
+  .illustration {
+    max-width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .level2 .fuels button {
+    font-size: 12px;
+  }
+  .fuels small {
+    font-size: 10px;
+  }
+
+  label b {
+    float: none;
+    display: block;
   }
 }

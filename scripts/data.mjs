@@ -39,6 +39,23 @@ const power = await extract('nrg_cb_pem', 'GWH', 9, [
   ['hydro', 'RA100'],
   ['bio', 'CF_R'],
 ]);
+// Eurostat combines coal types. Estimate the split with the same nine months of
+// public net generation from Fraunhofer ISE. Use only the ratio across the two series.
+const coalUrl = 'https://api.energy-charts.info/public_power?country=pl&start=2026-01-01&end=2026-09-30';
+const publicGrid = await get('coal', coalUrl);
+const times = publicGrid.unix_seconds;
+if (times.length !== 26204 || times.some((t, i) => t !== 1767222000 + i * 900))
+  throw Error('Expected continuous quarter-hours for January through September in Warsaw');
+function generation(name) {
+  const values = publicGrid.production_types.find((t) => t.name === name)?.data;
+  if (values?.length !== times.length || !values.every(Number.isFinite)) throw Error(name);
+  return +(values.reduce((s, v) => s + v, 0) / 4000).toFixed(6);
+}
+const coalSplit = {
+  url: coalUrl,
+  hardGWh: generation('Fossil hard coal'),
+  brownGWh: generation('Fossil brown coal / lignite'),
+};
 const oil = await extract('nrg_ti_oilm', 'THS_T', 8, [
   ['total', 'O4100_TOT'],
   ['saudi', 'O4100_TOT', 'SA'],
@@ -58,4 +75,4 @@ const weather = {
   degreeDays: +temps.reduce((n, t) => n + Math.max(0, 18 - t), 0).toFixed(1),
   freezing: temps.filter((t) => t < 0).length,
 };
-await writeFile('src/energy.json', JSON.stringify({ power, oil, gas, weather }, null, 2) + '\n');
+await writeFile('src/energy.json', JSON.stringify({ power, coalSplit, oil, gas, weather }, null, 2) + '\n');

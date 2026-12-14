@@ -51,6 +51,17 @@ const destination = [
   [11.3, 54.5],
   [13, 54.5],
 ];
+const flightPoints = [
+  [3, 45], // Illustrative point for the European holiday.
+  [-122.375, 37.619],
+];
+out.flightPoints = flightPoints.map((p) => pt(p, world));
+out.flights = flightPoints.map((p) =>
+  geoPath(world).digits(1)({
+    type: 'LineString',
+    coordinates: [[21, 52.23], p],
+  }),
+);
 const routes = {
   us: [
     [-94, 32],
@@ -103,11 +114,12 @@ out.worldPoints = [
   [56.4, 26.5],
 ].map((p) => pt(p, world));
 out.plPoints = [
-  [19.32, 51.27],
+  [18.75, 50.24], // Upper Silesia
+  [19.32, 51.27], // Bełchatów
   [15.75, 52.13],
   [16.4, 54.3],
   [22.8, 50.57],
-  [20.32, 49.42],
+  [23.15, 53.14], // Białystok
   [21, 52.23],
 ].map((p) => pt(p, poland));
 console.log(out.worldPoints, out.plPoints);

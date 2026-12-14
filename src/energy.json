@@ -83,6 +83,11 @@
       ]
     }
   },
+  "coalSplit": {
+    "url": "https://api.energy-charts.info/public_power?country=pl&start=2026-01-01&end=2026-09-30",
+    "hardGWh": 41503.1397,
+    "brownGWh": 22682.107425
+  },
   "oil": {
     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_oilm?geo=PL&sinceTimePeriod=2026-01&lang=en",
     "unit": "THS_T",

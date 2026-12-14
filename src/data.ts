@@ -1,10 +1,10 @@
-import { Zap, Flame, Fuel, Pickaxe, Sun, Wind, Waves, Ship, Route, Droplet } from 'lucide';
-import { power, oil, gas, weather } from './energy.json';
+import { Plane, Zap, Flame, Fuel, Pickaxe, Sun, Wind, Leaf, Mountain, Ship, Route, Droplet } from 'lucide';
+import { power, coalSplit, oil, gas, weather } from './energy.json';
 
 export const number = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1 });
 export const sum = (a: number[]) => a.reduce((s, n) => s + n, 0);
 export const pct = (n: number) => (n * 100).toFixed(1) + '%';
-export const settings = { loss: 120, efficiency: 90, water: 1800, economy: 4.5 };
+export const settings = { loss: 120, efficiency: 90, water: 1800, economy: 4.5, holiday: 1, sanFrancisco: 2 };
 export const defaults = { ...settings };
 export const electricity = 2000;
 export const heating = () => (weather.degreeDays * 24 * settings.loss) / 1000;
@@ -12,23 +12,52 @@ export const boiler = () =>
   Math.round((heating() + settings.water) / (settings.efficiency / 100) / 100) * 100;
 export const litres = () => Math.round(200 * settings.economy);
 export const petrol = () => Math.round(litres() * 8.8);
-export const total = () => electricity + boiler() + petrol();
+export const apartment = () => electricity + boiler();
+// Aggregate passenger-km per return trip keep the holiday itinerary private.
+export const flights = [
+  { key: 'holiday', name: 'European family holiday', returnPassengerKm: 15786 },
+  { key: 'sanFrancisco', name: 'San Francisco', returnPassengerKm: 18894 },
+] as const;
+type Flight = (typeof flights)[number];
+export const jetLitres = (trip: Flight) => (trip.returnPassengerKm * settings[trip.key] * 3.3) / 100;
+export const flightLitres = () => sum(flights.map(jetLitres));
+// Round each route once so the family total agrees with the displayed breakdown.
+export const flightEnergy = (trip: Flight) => Math.round(jetLitres(trip) * 9.44);
+export const aviation = () => sum(flights.map(flightEnergy));
+export const total = () => apartment() + petrol() + aviation();
+// Shared services relative to residential energy. National 2024 Eurostat totals in TJ,
+// NACE E (water and waste), Q (health and social care), P (education).
+const serviceRatio = (23789.62 + 43517.931 + 21117.839) / 822145.021;
+export const overhead = () => Math.round((100 * serviceRatio * apartment()) / total()) + '%';
+export const averageWatts = (kWh: number) => number(Math.round((kWh * 1000) / 8760));
 export const home = [
   { name: 'Electricity', icon: Zap, color: '#ffca54', use: 'Lights & appliances', value: () => electricity },
   { name: 'Natural gas', icon: Flame, color: '#66caff', use: 'Heating & hot water', value: boiler },
   { name: 'Petrol', icon: Fuel, color: '#ff8669', use: 'Hybrid car', value: petrol },
+  { name: 'Aviation', icon: Plane, color: '#5eddb6', use: 'Jet fuel for our flights', value: aviation },
 ];
 const p = power.rows;
 export const gridTotal = sum(p.total);
 const share = (a: number[]) => sum(a) / gridTotal;
+export const coalShare = share(p.coal);
+const hardShare = (coalShare * coalSplit.hardGWh) / (coalSplit.hardGWh + coalSplit.brownGWh);
+const otherShare = 1 - coalShare - share(p.solar) - share(p.wind) - share(p.gas);
 export const grid = [
   {
-    name: 'Coal',
+    name: 'Hard coal',
     icon: Pickaxe,
     color: '#bec7de',
-    share: share(p.coal),
-    text: 'Poland burns both hard coal and lignite. Some hard-coal mines reach about a kilometre underground. Moving workers, lifting rock and keeping air flowing at that depth make extraction expensive. Lignite comes from open pits.',
+    share: hardShare,
+    text: 'Some Polish hard-coal mines reach about a kilometre underground. Moving workers, lifting rock and keeping air flowing at that depth make extraction expensive.',
     risk: 'Deeper mines cost more',
+  },
+  {
+    name: 'Brown coal',
+    icon: Mountain,
+    color: '#dfa57a',
+    share: coalShare - hardShare,
+    text: 'Brown coal, also called lignite, contains a lot of water. Moving it long distances costs more per unit of energy, so power stations such as Bełchatów burn it close to the open pit where it is mined.',
+    risk: 'Power plants depend on nearby mines',
   },
   {
     name: 'Solar',
@@ -55,14 +84,17 @@ export const grid = [
     risk: 'Competition for gas',
   },
   {
-    name: 'Other sources',
-    icon: Waves,
+    name: 'Other: mostly biomass',
+    icon: Leaf,
     color: '#bb9af8',
-    share: 1 - share(p.coal) - share(p.solar) - share(p.wind) - share(p.gas),
-    text: `Renewable fuels such as biomass provided ${pct(share(p.bio))} of generation. Hydro, including pumped storage, provided ${pct(share(p.hydro))}. The balance includes other renewable and combustible sources. Pumped storage shifts electricity to a later hour and uses some in the process.`,
+    share: otherShare,
+    text: `Combustible renewables, including solid biomass and biogas, make up ${pct(share(p.bio) / otherShare)} of this group and ${pct(share(p.bio))} of all generation. Hydro, including pumped storage, provided ${pct(share(p.hydro))}. The balance includes other renewable and combustible sources. Pumped storage shifts electricity to a later hour and uses some in the process.`,
     risk: 'Storage needs power too',
   },
 ];
+// Allocate the rounded coal subtotal so its two parts still add up on the home meter.
+export const gridKwh = grid.map((s) => Math.round(electricity * s.share));
+gridKwh[1] = Math.round(electricity * coalShare) - gridKwh[0]!;
 const o = oil.rows,
   g = gas.rows;
 export const saudi = sum(o.saudi) / sum(o.total),
@@ -74,7 +106,7 @@ export const routes = [
     name: 'United States',
     icon: Ship,
     color: home[1]!.color,
-    use: 'LNG · 22 days from Louisiana',
+    use: 'Liquefied natural gas',
     risk: 'Shale wells slow down',
     problem:
       'Gas output from a new shale well often falls sharply in its first years. Producers must keep bringing wells online to sustain supply.',
@@ -138,7 +170,20 @@ export const routes = [
   },
 ];
 export const sources = [
+  [
+    'Eurostat · Energy use in Polish services',
+    'https://ec.europa.eu/eurostat/databrowser/view/nrg_d_serq_n/default/table?lang=en',
+  ],
+  [
+    'Eurostat · Polish household energy',
+    'https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=en',
+  ],
   ['Eurostat · Net electricity generation', power.url],
+  ['Fraunhofer ISE · Energy-Charts coal split', coalSplit.url],
+  [
+    'EIA · Coal mining and transport',
+    'https://www.eia.gov/energyexplained/coal/mining-and-transportation.php',
+  ],
   ['Eurostat · Natural gas imports', gas.url],
   ['Eurostat · Crude oil imports', oil.url],
   ['Open-Meteo · Warsaw daily weather', weather.url],
